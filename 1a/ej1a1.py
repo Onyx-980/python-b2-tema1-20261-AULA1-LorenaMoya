@@ -37,36 +37,39 @@ from typing import ByteString, Union
 
 
 def text_to_bytes(text: str) -> bytes:
-    # Write here your code
-    pass
+    # Passem a convertir la cadena de text a bytes utilitzant la codificació UTF-8
+    return text.encode('utf-8')
 
 
 def reverse_bytes(bytes_data: ByteString) -> bytearray:
-    # Write here your code
+    # Convertim la seqüència de bytes a un bytearray i invertim l'ordre dels bytes
+    return bytearray(bytes_data[::-1])
     pass
 
 
 def increment_bytearray_rollover(byte_array: bytearray) -> bytearray:
-    # Write here your code
-    pass
+    # Incrementem en 1 el valor de cada byte, amb possible desbordament
+    for i in range(len(byte_array)):
+        byte_array[i] = (byte_array[i] + 1) % 256
+    return byte_array
 
 
 def bytes_to_text(bytes_data: Union[bytes, bytearray]) -> str:
-    # Write here your code
-    pass
+    # Convertim la seqüència de bytes a text utilitzant la codificació UTF-8
+    return bytes_data.decode('utf-8')
 
 
 # Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
-#     original_text = "Hola Mundo!"
-#     original_bytes = text_to_bytes(original_text)
-#     print("Original Bytes:", original_bytes)
+    # original_text = "Hola Mundo!"
+    # original_bytes = text_to_bytes(original_text)
+    # print("Original Bytes:", original_bytes)
 
-#     reversed_bytearray = reverse_bytes(original_bytes)
-#     print("Reversed Bytearray:", reversed_bytearray)
+    # reversed_bytearray = reverse_bytes(original_bytes)
+    # print("Reversed Bytearray:", reversed_bytearray)
 
-#     modified_bytearray = increment_bytearray_rollover(reversed_bytearray)
-#     print("Modified Bytearray:", modified_bytearray)
+   # modified_bytearray = increment_bytearray_rollover(reversed_bytearray)
+    # print("Modified Bytearray:", modified_bytearray)
 
-#     processed_text = bytes_to_text(modified_bytearray)
-#     print("Processed Text:", processed_text)
+    # processed_text = bytes_to_text(modified_bytearray)
+    # print("Processed Text:", processed_text)
