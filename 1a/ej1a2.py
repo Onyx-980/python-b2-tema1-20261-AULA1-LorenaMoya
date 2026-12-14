@@ -66,41 +66,69 @@ import pytz
 
 
 def create_event(name: str, datetime_start: datetime, timezone_str: str) -> Dict[str, str]:
-    # Write here your code
-    pass
+    # creem un diccionari representant un esdeveniment amb el seu nom, data i hora d'inici, i zona horària
+    timezone = pytz.timezone(timezone_str)
+    datetime_start = timezone.localize(datetime_start)
+    return {
+        "name": name,
+        "datetime_start": datetime_start,
+        "timezone": timezone_str
+    }
+    pass    
 
 
 def time_until_event(event: Dict[str, str]) -> timedelta:
-    # Write here your code
+    # Calculem el temps restant fins a l'inici d'un esdeveniment donat
+    now = datetime.now(pytz.utc)
+    event_time = event["datetime_start"].astimezone(pytz.utc)
+    return event_time - now 
     pass
 
 
 def change_event_timezone(event: Dict[str, str], new_timezone_str: str) -> Dict[str, str]:
-    # Write here your code
+    # Revisem la zona horaria per a un esdeveniment existent a una nova especificada
+    new_timezone = pytz.timezone(new_timezone_str)
+    event_time = event["datetime_start"].astimezone(new_timezone)
+    return {
+        "name": event["name"],
+        "datetime_start": event_time,
+        "timezone": new_timezone_str
+    }
     pass
 
 
 def find_next_event(events: List[Dict[str, str]]) -> Optional[Dict[str, str]]:
-    # Write here your code
+    # Identifiquem el proper esdeveniment entre una llista d'esdeveniments, considerant la data i hora actual
+    now = datetime.now(pytz.utc)
+    future_events = [event for event in events if event["datetime_start"].astimezone(pytz.utc) > now]
+    if not future_events:
+        return None
+    next_event = min(future_events, key=lambda event: event["datetime_start"].astimezone(pytz.utc))
+    return next_event
     pass
 
 
 # Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
-#     event1 = create_event("Global Meeting", datetime(2024, 9, 10, 10, 0), "UTC")
-#     event2 = create_event("Python Talk", datetime(2024, 9, 10, 18, 30), "America/New_York")
-#     event3 = create_event("Data Science Workshop", datetime(2024, 9, 10, 12, 0), "Europe/London")
+    # event1 = create_event("Global Meeting", datetime(2024, 9, 10, 10, 0), "UTC")
+    # event2 = create_event("Python Talk", datetime(2024, 9, 10, 18, 30), "America/New_York")
+    # event3 = create_event("Data Science Workshop", datetime(2024, 9, 10, 12, 0), "Europe/London")
+    
+    # for event in [event1, event2, event3]:
+    #     time_to_event = time_until_event(event)
+    #     print(f"Time until '{event['name']}':", time_to_event)
 
-#     for event in [event1, event2, event3]:
-#         time_to_event = time_until_event(event)
-#         print(f"Time until '{event['name']}':", time_to_event)
+    # print()
+    # changed_event1 = change_event_timezone(event1, "America/New_York")
+    # print(f"Event after timezone change: {changed_event1}")
 
-#     changed_event1 = change_event_timezone(event1, "America/New_York")
-#     print(f"Event after timezone change: {changed_event1}")
-
-#     events = [event1, event2, event3]
-#     next_event = find_next_event(events)
-#     if next_event:
-#         print("\nThe next event is:", next_event["name"])
-#     else:
-#         print("There are no future events.")
+    # print()
+    # events = [event1, event2, event3]
+    # print("All events:", events)
+    # print()
+    # next_event = find_next_event(events)
+    
+    # if next_event:
+    #     print("\nThe next event is:", next_event["name"])
+    # else:
+    #    print("There are no future events.")
